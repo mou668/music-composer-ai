@@ -1,0 +1,152 @@
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   CoverComposer Design System — Dark Futuristic Music Theme
+   All colors are HSL
+   ============================================================ */
+
+@layer base {
+  :root {
+    /* Core surfaces */
+    --background: 220 20% 6%;
+    --foreground: 210 30% 92%;
+
+    --card: 220 18% 10%;
+    --card-foreground: 210 30% 92%;
+
+    --popover: 220 18% 10%;
+    --popover-foreground: 210 30% 92%;
+
+    /* Brand: Electric Cyan / Teal */
+    --primary: 180 90% 50%;
+    --primary-foreground: 220 20% 6%;
+
+    --secondary: 220 15% 16%;
+    --secondary-foreground: 210 30% 80%;
+
+    --muted: 220 14% 14%;
+    --muted-foreground: 215 16% 50%;
+
+    --accent: 265 80% 60%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 72% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 15% 18%;
+    --input: 220 15% 14%;
+    --ring: 180 90% 50%;
+
+    --radius: 0.75rem;
+
+    /* Custom tokens */
+    --glow-primary: 180 90% 50%;
+    --glow-accent: 265 80% 60%;
+    --surface-raised: 220 16% 13%;
+    --surface-sunken: 220 20% 5%;
+
+    /* Sidebar */
+    --sidebar-background: 220 18% 8%;
+    --sidebar-foreground: 210 30% 80%;
+    --sidebar-primary: 180 90% 50%;
+    --sidebar-primary-foreground: 220 20% 6%;
+    --sidebar-accent: 220 15% 14%;
+    --sidebar-accent-foreground: 210 30% 80%;
+    --sidebar-border: 220 15% 15%;
+    --sidebar-ring: 180 90% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+}
+
+/* ─── Glow utilities ─── */
+@layer utilities {
+  .glow-primary {
+    box-shadow: 0 0 20px hsl(var(--glow-primary) / 0.4),
+                0 0 60px hsl(var(--glow-primary) / 0.15);
+  }
+
+  .glow-accent {
+    box-shadow: 0 0 20px hsl(var(--glow-accent) / 0.4),
+                0 0 60px hsl(var(--glow-accent) / 0.15);
+  }
+
+  .glow-text-primary {
+    text-shadow: 0 0 20px hsl(var(--glow-primary) / 0.8),
+                 0 0 40px hsl(var(--glow-primary) / 0.4);
+  }
+
+  .glass-card {
+    background: hsl(var(--card) / 0.7);
+    backdrop-filter: blur(12px);
+    border: 1px solid hsl(var(--border));
+  }
+
+  .gradient-bg {
+    background: radial-gradient(ellipse at 20% 50%, hsl(var(--glow-primary) / 0.08) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 20%, hsl(var(--glow-accent) / 0.08) 0%, transparent 60%),
+                hsl(var(--background));
+  }
+
+  .gradient-primary-text {
+    background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--accent)));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
+
+/* ─── Animated visualizer bars ─── */
+.visualizer-bar {
+  width: 4px;
+  border-radius: 2px;
+  background: linear-gradient(to top, hsl(var(--primary)), hsl(var(--accent)));
+  transform-origin: bottom;
+  animation: barPulse var(--duration, 1s) ease-in-out infinite alternate;
+}
+
+@keyframes barPulse {
+  from { transform: scaleY(0.15); opacity: 0.4; }
+  to   { transform: scaleY(1);    opacity: 1; }
+}
+
+/* ─── Custom scrollbar ─── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: hsl(var(--surface-sunken)); }
+::-webkit-scrollbar-thumb { background: hsl(var(--border)); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: hsl(var(--primary) / 0.5); }
+
+/* ─── Input focus glow ─── */
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px hsl(var(--primary) / 0.5);
+}
+
+/* ─── Audio player styling ─── */
+audio {
+  width: 100%;
+  filter: invert(0);
+}
+
+audio::-webkit-media-controls-panel {
+  background-color: hsl(var(--surface-raised));
+}
